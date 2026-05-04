@@ -1,0 +1,49 @@
+.medicines-controls { margin-bottom: 28px; }
+.search-input { max-width: 400px; margin-bottom: 16px; }
+
+.categories { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-btn {
+  padding: 7px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.cat-btn.active, .cat-btn:hover { background: var(--green); color: white; border-color: var(--green); }
+
+.medicines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.medicine-card { transition: transform 0.2s, box-shadow 0.2s; }
+.medicine-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+.medicine-img {
+  height: 160px;
+  background: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+}
+.medicine-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.medicine-info { padding: 16px; }
+.medicine-info h3 { font-size: 16px; font-weight: 700; margin: 8px 0 6px; }
+.medicine-info p { font-size: 13px; color: var(--gray); margin-bottom: 12px; min-height: 36px; }
+
+.medicine-footer { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.price { font-size: 20px; font-weight: 800; color: var(--green); }
+.stock { font-size: 12px; color: var(--gray); }
+.stock.out { color: #ef4444; }
+
+.add-btn { width: 100%; }
+.add-btn:disabled { background: #d1d5db; cursor: not-allowed; }
+
+.loading, .empty { text-align: center; padding: 60px; color: var(--gray); font-size: 16px; }

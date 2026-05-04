@@ -1,0 +1,7 @@
+.order-card { margin-bottom: 16px; padding: 20px; }
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.order-id { font-weight: 700; font-size: 15px; margin-right: 12px; }
+.order-date { font-size: 13px; color: var(--gray); }
+.order-items { border-top: 1px solid var(--border); padding-top: 12px; }
+.order-item { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; color: var(--gray); }
+.order-total { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; text-align: right; font-size: 15px; }
