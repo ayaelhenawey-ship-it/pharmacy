@@ -1,0 +1,51 @@
+version: '3'
+
+services:
+
+  database:
+    image: mongo
+    container_name: pharmacy-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+    container_name: pharmacy-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URI: mongodb://root:rootpassword@database:27017/pharmacy_db?authSource=admin
+      JWT_SECRET: pharmacy_jwt_secret_2024
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      - database
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: pharmacy-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
+    networks:
+      - frontend
+    depends_on:
+      - backend
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  mongo-data:
